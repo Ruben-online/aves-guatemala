@@ -1,0 +1,523 @@
+/* =========================
+   Catálogo de aves
+   ========================= */
+
+.birds-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 18px;
+  background: #f5f7f4;
+}
+
+.birds-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Encabezado */
+
+.birds-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 20px;
+  padding: 10px 15px;
+  border: 1px solid #dce6de;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #245c43;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.back-button:hover {
+  background: #e7f2eb;
+}
+
+.birds-logo {
+  width: 116px;
+  height: 126px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  background: #e7f2eb;
+  border-radius: 26px;
+}
+
+.birds-logo svg {
+  width: 88px;
+  height: 104px;
+}
+
+.birds-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #356b50;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  line-height: 1.5;
+}
+
+.birds-header h1 {
+  margin-bottom: 10px;
+  color: #19352a;
+  font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.birds-header p {
+  color: #52645a;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Listado */
+
+.birds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* Tarjetas */
+
+.bird-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dce6de;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 6px 24px rgba(25, 53, 42, 0.06);
+}
+
+/* Fotografías */
+
+.bird-photo {
+  width: 100%;
+  height: 280px;
+  background: #e7f2eb;
+  overflow: hidden;
+}
+
+.bird-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bird-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  color: #356b50;
+  font-size: 15px;
+  text-align: center;
+}
+
+.photo-credit {
+  padding: 9px 16px;
+  background: #f5f7f4;
+  color: #52645a;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.photo-credit a {
+  color: #52645a;
+  text-decoration: none;
+}
+
+/* Información principal */
+
+.bird-card-content {
+  padding: 26px 22px;
+  text-align: center;
+}
+
+.bird-family {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 14px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: #e7f2eb;
+  color: #245c43;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.bird-card h2 {
+  margin-bottom: 8px;
+  color: #19352a;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.scientific-name {
+  color: #52645a;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Detalles */
+
+.bird-details {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 26px 0;
+  padding: 22px 18px;
+  background: #f5f7f4;
+  border-radius: 18px;
+}
+
+.bird-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.bird-detail span {
+  color: #52645a;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.bird-detail strong {
+  color: #19352a;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Ubicaciones agrupadas */
+
+.bird-locations {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bird-locations strong {
+  padding: 4px 0;
+}
+
+.locations-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 5px;
+  padding: 8px 6px;
+  border: none;
+  background: transparent;
+  color: #245c43;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.locations-button:hover {
+  text-decoration: underline;
+}
+
+.locations-button svg {
+  transition: transform 0.2s;
+}
+
+.chevron-open {
+  transform: rotate(180deg);
+}
+
+/* Grabaciones */
+
+.bird-audio {
+  margin-bottom: 24px;
+}
+
+.bird-audio-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #245c43;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.recordings-count {
+  margin-bottom: 18px;
+  color: #52645a;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.recording-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.recording-selector label {
+  color: #52645a;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.recording-selector select {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 12px;
+  border: 1px solid #dce6de;
+  border-radius: 12px;
+  background: #f5f7f4;
+  color: #19352a;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.recording-selector select:focus {
+  outline: 2px solid #438a65;
+  outline-offset: 2px;
+}
+
+.bird-audio audio {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+}
+
+.recording-author {
+  margin-top: 14px;
+  color: #52645a;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.recording-author strong {
+  color: #19352a;
+  font-weight: 600;
+}
+
+/* Fuentes */
+
+.bird-sources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e9e3;
+}
+
+.bird-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #245c43;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.bird-sources a:hover {
+  text-decoration: underline;
+}
+
+/* Paginación */
+
+.more-button {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: #245c43;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.more-button:hover:not(:disabled) {
+  background: #194a34;
+}
+
+.more-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.birds-counter {
+  margin-top: 18px;
+  color: #52645a;
+  font-size: 15px;
+  text-align: center;
+}
+
+.pagination-error {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #fce8e8;
+  color: #a93232;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Carga y errores */
+
+.birds-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 36px 22px;
+  border: 1px solid #dce6de;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #245c43;
+  text-align: center;
+}
+
+.birds-feedback h2 {
+  color: #19352a;
+  font-size: 23px;
+}
+
+.birds-feedback p {
+  color: #52645a;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.loading-spinner {
+  animation: birds-spin 1s linear infinite;
+}
+
+@keyframes birds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pie de página */
+
+.birds-page-footer {
+  padding: 32px 14px 14px;
+  color: #52645a;
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.birds-page-footer p {
+  margin-bottom: 6px;
+  color: #19352a;
+  font-weight: 600;
+}
+
+.birds-page-footer a {
+  color: #245c43;
+  text-decoration: none;
+}
+
+/* Accesibilidad */
+
+.birds-page button:focus-visible,
+.birds-page a:focus-visible {
+  outline: 3px solid #438a65;
+  outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .birds-page {
+    padding: 18px 14px;
+  }
+
+  .birds-header h1 {
+    font-size: 30px;
+  }
+
+  .bird-photo {
+    height: 250px;
+  }
+
+  .bird-card-content {
+    padding: 24px 18px;
+  }
+
+  .bird-card h2 {
+    font-size: 24px;
+  }
+
+  .bird-details {
+    padding: 20px 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .birds-page {
+    padding: 14px 10px;
+  }
+
+  .bird-photo {
+    height: 220px;
+  }
+
+  .bird-card-content {
+    padding: 20px 14px;
+  }
+
+  .birds-header h1 {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+  }
+
+  .locations-button svg {
+    transition: none;
+  }
+}
