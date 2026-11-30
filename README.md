@@ -1,16 +1,147 @@
-# React + Vite
+# Aves de Guatemala
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web móvil desarrollada con React que permite consultar las especies de aves registradas en Guatemala, visualizar sus fotografías, conocer su información taxonómica y escuchar sus sonidos.
 
-Currently, two official plugins are available:
+## Datos del estudiante
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Nombre: Rubén Fernando Espinoza Fernández
+- Carnet: 25008248
 
-## React Compiler
+## Tecnologías utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- JavaScript
+- CSS
+- React Router DOM
+- Lucide React
+- Github
+- Vercel
 
-## Expanding the ESLint configuration
+## Funcionalidades
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Pantalla de bienvenida con los datos del estudiante.
+- Catálogo de aves con fotografías, familia taxonómica, nombre común y científico.
+- Visualización de ubicaciones y autoría científica.
+- Reproducción y selección de grabaciones.
+- Agrupación de registros para evitar especies duplicadas.
+- Paginación de resultados.
+- Diseño adaptable a dispositivos móviles.
+
+## Servicios REST
+
+### Xeno-canto
+
+Es la fuente principal de información del proyecto. Se utiliza para obtener los nombres de las aves, ubicaciones, autores de las grabaciones y archivos de audio.
+
+La versión 2 de la API proporcionada en las instrucciones fue descontinuada, por lo que se utilizó la versión 3.
+
+Endpoint utilizado:
+
+https://xeno-canto.org/api/3/recordings?query=cnt:guatemala%20grp:birds
+
+### GBIF
+
+Se utiliza como servicio complementario para obtener fotografías, familias taxonómicas y autoría científica, debido a que estos datos no están disponibles en los registros de grabaciones de Xeno-canto.
+
+https://api.gbif.org/v1/
+
+## Estructura del proyecto
+
+```text
+aves-guatemala/
+├── api/
+│   └── birds.js
+├── src/
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   └── Birds.jsx
+│   ├── QuetzalLogo.jsx
+│   ├── App.jsx
+│   ├── App.css
+│   ├── Birds.css
+│   ├── index.css
+│   └── main.jsx
+├── package.json
+├── vite.config.js
+├── vercel.json
+└── README.md
+```
+
+## Guía para compilar el código y ejecutarlo
+
+### 1. Requisitos
+
+- Node.js 24 LTS (recomendado).
+- npm.
+- Git.
+- API Key de Xeno-canto.
+- Conexión a Internet.
+
+### 2. Clonar el repositorio
+
+```bash
+git clone https://github.com/Ruben-online/aves-guatemala.git
+cd aves-guatemala
+```
+
+### 3. Instalar las dependencias
+
+```bash
+npm ci
+```
+
+### 4. Configurar la API Key
+
+Crear un archivo `.env.local` en la raíz del proyecto:
+
+```env
+XENO_CANTO_API_KEY=TU_API_KEY
+```
+
+La clave se obtiene al crear una cuenta en https://xeno-canto.org/.
+
+El archivo `.env.local` está excluido de Git para evitar que la clave sea publicada en el repositorio.
+
+### 5. Ejecutar el proyecto
+
+```bash
+npm run dev
+```
+
+Abrir en el navegador:
+
+http://localhost:5173/
+
+### 6. Compilar el proyecto
+
+```bash
+npm run build
+```
+
+La compilación se genera en la carpeta `dist/`.
+
+### 7. Verificar el código
+
+```bash
+npm run lint
+```
+
+## Despliegue
+
+La aplicación está desplegada en Vercel. Se utiliza una función serverless ubicada en `api/birds.js` para consultar Xeno-canto sin exponer la API Key en el navegador.
+
+Durante el desarrollo local, esta comunicación se realiza mediante el proxy configurado en Vite.
+
+Para realizar un nuevo despliegue, es necesario configurar la variable de entorno `XENO_CANTO_API_KEY` en Vercel.
+
+## Fuentes de información
+
+- Xeno-canto: https://xeno-canto.org/
+- GBIF: https://www.gbif.org/
+
+Las fotografías y grabaciones pertenecen a sus respectivos autores y están sujetas a sus licencias originales.
+
+---
+
+Desarrollado por Rubén Fernando Espinoza Fernández, Guatemala, 2026.
